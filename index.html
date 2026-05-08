@@ -3,8 +3,8 @@
 <head>
   <meta charset="UTF-8" />
   <meta name="viewport" content="width=device-width, initial-scale=1.0" />
-  <meta name="description" content="Vitrina Rural Plus: proyecto web interactivo para portafolio estudiantil, con filtros, búsqueda, modal, estadísticas y formulario validado." />
-  <title>Vitrina Rural Plus</title>
+  <meta name="description" content="Mi Cafetería: sitio web interactivo con menú, experiencias, eventos y formulario de contacto para un emprendimiento moderno." />
+  <title>Mi Cafetería</title>
   <link rel="preconnect" href="https://fonts.googleapis.com">
   <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
   <link href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600;700;800&display=swap" rel="stylesheet">
@@ -14,10 +14,10 @@
   <div class="page-shell">
     <header class="topbar">
       <a href="#inicio" class="brand">
-        <span class="brand__mark">VR+</span>
+        <span class="brand__mark">MC</span>
         <div>
-          <strong>Vitrina Rural Plus</strong>
-          <small>Proyecto de portafolio web</small>
+          <strong>Mi Cafetería</strong>
+          <small>Experiencia digital de sabor</small>
         </div>
       </a>
 
@@ -29,8 +29,8 @@
 
       <nav class="nav" id="mainNav">
         <a href="#inicio">Inicio</a>
-        <a href="#catalogo">Catálogo</a>
-        <a href="#estadisticas">Impacto</a>
+        <a href="#catalogo">Menú</a>
+        <a href="#estadisticas">Experiencia</a>
         <a href="#agenda">Agenda</a>
         <a href="#contacto">Contacto</a>
       </nav>
@@ -39,36 +39,36 @@
     <main>
       <section class="hero" id="inicio">
         <div class="hero__content">
-          <span class="badge">Semana 7 · Modificación, personalización y ajuste</span>
-          <h1>Una vitrina digital lista para estudiar, personalizar, ejecutar y mostrar en GitHub.</h1>
+          <span class="badge">Semana 7 · Personalización de contenido y presentación</span>
+          <h1>Una cafetería digital lista para mostrar menú, ambiente y reservas con estilo.</h1>
           <p>
-            Este proyecto fue diseñado para que los estudiantes no solo vean código, sino que lo entiendan,
-            lo modifiquen, lo prueben y lo conviertan en una pieza sólida de portafolio.
+            Este sitio fue pensado para presentar una marca cálida y moderna, con textos claros, secciones útiles
+            y contenido fácil de adaptar a un negocio real.
           </p>
 
           <div class="hero__actions">
-            <a href="#catalogo" class="btn btn--primary">Explorar catálogo</a>
-            <a href="#docs" class="btn btn--ghost">Ver guía técnica</a>
+            <a href="#catalogo" class="btn btn--primary">Ver menú</a>
+            <a href="#docs" class="btn btn--ghost">Conocer la marca</a>
           </div>
 
           <ul class="hero__features">
             <li>HTML semántico y organizado</li>
-            <li>CSS moderno, responsive y editable</li>
-            <li>JavaScript con filtros, modal y validación</li>
+            <li>Diseño moderno, responsive y editable</li>
+            <li>Contenido listo para personalizar</li>
           </ul>
         </div>
 
         <div class="hero__visual">
           <div class="hero-card glass">
-            <h2>Panel rápido</h2>
+            <h2>Resumen de la casa</h2>
             <div class="hero-stats">
               <article>
                 <strong id="statProducts">0</strong>
-                <span>Iniciativas</span>
+                <span>Especialidades</span>
               </article>
               <article>
                 <strong id="statCategories">0</strong>
-                <span>Categorías</span>
+                <span>Sabores</span>
               </article>
               <article>
                 <strong id="statEvents">4</strong>
@@ -77,22 +77,22 @@
             </div>
             <p>
               Personaliza tarjetas, cambia colores, reemplaza datos y adapta el diseño a tu contexto real:
-              cafetería, feria campesina, restaurante, emprendimiento o institución.
+              cafetería, panadería, restaurante, emprendimiento o marca personal.
             </p>
           </div>
-          <img src="img/hero-illustration.svg" alt="Ilustración de una vitrina digital rural" class="hero__image" />
+          <img src="img/hero-illustration.svg" alt="Ilustración de una cafetería digital" class="hero__image" />
         </div>
       </section>
 
       <section class="section" id="catalogo">
         <div class="section__header">
           <div>
-            <span class="eyebrow">Catálogo interactivo</span>
-            <h2>Explora iniciativas destacadas</h2>
-            <p>Usa el buscador y los filtros para navegar por productos, servicios y experiencias.</p>
+            <span class="eyebrow">Menú interactivo</span>
+            <h2>Explora nuestros favoritos</h2>
+            <p>Usa el buscador y los filtros para navegar por bebidas, postres, experiencias y servicios.</p>
           </div>
           <div class="search-panel glass">
-            <label for="searchInput" class="visually-hidden">Buscar iniciativas</label>
+            <label for="searchInput" class="visually-hidden">Buscar productos</label>
             <input type="search" id="searchInput" placeholder="Buscar por nombre o categoría..." />
             <select id="categoryFilter" aria-label="Filtrar por categoría">
               <option value="all">Todas las categorías</option>
@@ -108,17 +108,17 @@
       <section class="section section--accent" id="estadisticas">
         <div class="section__header">
           <div>
-            <span class="eyebrow">Impacto visual</span>
-            <h2>Indicadores del proyecto</h2>
+            <span class="eyebrow">Experiencia visual</span>
+            <h2>Indicadores de la cafetería</h2>
             <p>Estas tarjetas muestran cómo presentar información importante de manera clara y atractiva.</p>
           </div>
         </div>
 
         <div class="metrics-grid">
           <article class="metric glass">
-            <span>Comunidades vinculadas</span>
+            <span>Clientes felices</span>
             <strong data-counter="12">0</strong>
-            <p>Ejemplo de dato editable para adaptar el proyecto a una institución o emprendimiento.</p>
+            <p>Ejemplo de dato editable para adaptar la página a una cafetería o negocio local.</p>
           </article>
           <article class="metric glass">
             <span>Productos visibles</span>
@@ -126,7 +126,7 @@
             <p>Muestra cómo integrar información dinámica con una presentación más profesional.</p>
           </article>
           <article class="metric glass">
-            <span>Usuarios alcanzados</span>
+            <span>Reservas registradas</span>
             <strong data-counter="320">0</strong>
             <p>Útil para dar sensación de proyecto real y practicar componentes informativos.</p>
           </article>
@@ -141,9 +141,9 @@
       <section class="section" id="agenda">
         <div class="section__header">
           <div>
-            <span class="eyebrow">Agenda del territorio</span>
+            <span class="eyebrow">Agenda de la semana</span>
             <h2>Próximos eventos</h2>
-            <p>Ejemplo de cronograma listo para adaptar a una feria, restaurante, cafetería o proyecto institucional.</p>
+            <p>Ejemplo de cronograma listo para adaptar a una cafetería, restaurante, feria o marca personal.</p>
           </div>
         </div>
 
@@ -151,22 +151,22 @@
           <article class="timeline__item">
             <span class="timeline__date">12 Ago</span>
             <div>
-              <h3>Feria de productos artesanales</h3>
-              <p>Espacio para mostrar emprendimientos, alimentos y soluciones creadas por la comunidad.</p>
+              <h3>Degustación de café de origen</h3>
+              <p>Espacio para presentar notas de sabor, métodos de preparación y bebidas destacadas.</p>
             </div>
           </article>
           <article class="timeline__item">
             <span class="timeline__date">16 Ago</span>
             <div>
-              <h3>Taller de fotografía para catálogo</h3>
-              <p>Aprende a preparar imágenes más atractivas para tarjetas, banners y portafolios web.</p>
+              <h3>Taller de latte art</h3>
+              <p>Aprende a preparar bebidas más atractivas para tarjetas, banners y redes sociales.</p>
             </div>
           </article>
           <article class="timeline__item">
             <span class="timeline__date">21 Ago</span>
             <div>
-              <h3>Demostración de proyecto estudiantil</h3>
-              <p>Presentación de repositorios, README, evidencias de pruebas y explicación de mejoras.</p>
+              <h3>Noches de música y postres</h3>
+              <p>Presentación de una experiencia cálida para compartir con amigos, familia y visitantes.</p>
             </div>
           </article>
         </div>
@@ -176,22 +176,22 @@
         <div class="section__header">
           <div>
             <span class="eyebrow">Guía incluida</span>
-            <h2>Qué trae este proyecto</h2>
-            <p>La carpeta también incluye una mini guía para que el estudiante sepa qué modificar y cómo probar.</p>
+            <h2>Qué trae esta propuesta</h2>
+            <p>La carpeta también incluye una mini guía para que puedas modificar el contenido y probarlo con facilidad.</p>
           </div>
         </div>
 
         <div class="docs-grid">
           <article class="doc-card glass">
-            <h3>README profesional</h3>
-            <p>Explica objetivo, tecnologías, estructura, funcionalidades y pasos de ejecución.</p>
+            <h3>Identidad de marca</h3>
+            <p>Define objetivo, tono, estructura y estilo visual para presentar la cafetería con más personalidad.</p>
           </article>
           <article class="doc-card glass">
             <h3>Guía de mejora</h3>
             <p>Incluye ideas de personalización, lista de cambios sugeridos y checklist técnico.</p>
           </article>
           <article class="doc-card glass">
-            <h3>Proyecto listo para GitHub</h3>
+            <h3>Sitio listo para compartir</h3>
             <p>Las carpetas están organizadas para que se vea más serio, claro y defendible.</p>
           </article>
         </div>
@@ -200,7 +200,7 @@
       <section class="section contact-section" id="contacto">
         <div class="contact-layout">
           <div>
-            <span class="eyebrow">Contacto y validación</span>
+            <span class="eyebrow">Contacto y reservas</span>
             <h2>Formulario con validación en JavaScript</h2>
             <p>
               Esta sección permite practicar manejo del DOM, captura de datos, mensajes de error,
@@ -247,7 +247,7 @@
 
             <div class="form-row">
               <label for="message">Mensaje</label>
-              <textarea id="message" name="message" rows="4" placeholder="Cuéntanos qué deseas adaptar o mejorar en este proyecto"></textarea>
+              <textarea id="message" name="message" rows="4" placeholder="Cuéntanos qué deseas adaptar o mejorar en esta cafetería"></textarea>
               <small class="error" id="errorMessage"></small>
             </div>
 
@@ -260,8 +260,8 @@
 
     <footer class="footer">
       <div>
-        <strong>Vitrina Rural Plus</strong>
-        <p>Proyecto base premium para práctica, mejora y portafolio estudiantil.</p>
+        <strong>Mi Cafetería</strong>
+        <p>Proyecto base premium para práctica, mejora y presentación comercial.</p>
       </div>
       <div>
         <span>Archivos incluidos</span>
@@ -269,7 +269,7 @@
       </div>
       <div>
         <span>Listo para adaptar</span>
-        <p>Cafetería, tienda, restaurante, feria, turismo, emprendimiento o institución.</p>
+        <p>Cafetería, panadería, restaurante, feria, turismo, emprendimiento o institución.</p>
       </div>
     </footer>
   </div>
@@ -279,6 +279,7 @@
     <div class="modal__content" id="modalContent"></div>
   </dialog>
 
-  <script type="module" src="js/app.js"></script>
+  <script src="data/catalog.js"></script>
+  <script src="js/app.js"></script>
 </body>
 </html>

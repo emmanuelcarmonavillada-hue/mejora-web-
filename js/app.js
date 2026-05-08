@@ -1,4 +1,4 @@
-import { catalog } from "../data/catalog.js";
+const catalog = window.catalog || [];
 
 const cardsGrid = document.getElementById("cardsGrid");
 const searchInput = document.getElementById("searchInput");
@@ -15,6 +15,13 @@ const formSuccess = document.getElementById("formSuccess");
 
 const statProducts = document.getElementById("statProducts");
 const statCategories = document.getElementById("statCategories");
+
+const categoryLabels = {
+  all: "Todas las opciones",
+  productos: "Productos",
+  servicios: "Servicios",
+  eventos: "Experiencias"
+};
 
 let activeCategory = "all";
 let searchTerm = "";
@@ -38,14 +45,14 @@ function renderFilters() {
 
   categoryFilter.innerHTML = categories
     .map((category) => {
-      const label = category === "all" ? "Todas las categorías" : capitalize(category);
+      const label = categoryLabels[category] || capitalize(category);
       return `<option value="${category}">${label}</option>`;
     })
     .join("");
 
   chipContainer.innerHTML = categories
     .map((category) => {
-      const label = category === "all" ? "Todo" : capitalize(category);
+      const label = category === "all" ? "Todo" : categoryLabels[category] || capitalize(category);
       const activeClass = category === "all" ? "active" : "";
       return `<button class="chip ${activeClass}" data-category="${category}">${label}</button>`;
     })
@@ -70,14 +77,16 @@ function renderCards(items) {
           <img class="card__image" src="${item.image}" alt="Imagen representativa de ${item.title}">
           <div class="card__body">
             <div class="card__meta">
-              <span>${capitalize(item.category)}</span>
-              <span>${item.location}</span>
+              <span>${categoryLabels[item.category] || capitalize(item.category)}</span>
+              <span>${item.price || "Consultar"}</span>
             </div>
             <h3>${item.title}</h3>
+            <p><strong>Ubicacion:</strong> ${item.location}</p>
             <p>${item.description}</p>
+            ${item.featured ? '<p class="card__highlight">Recomendado por la casa</p>' : ""}
             <div class="card__actions">
               <button class="card__button card__button--primary" data-action="details" data-id="${item.id}">Ver detalle</button>
-              <button class="card__button card__button--ghost" data-action="highlight" data-id="${item.id}">Destacar</button>
+              <button class="card__button card__button--ghost" data-action="highlight" data-id="${item.id}">${item.featured ? "Quitar favorito" : "Destacar"}</button>
             </div>
           </div>
         </article>
@@ -89,12 +98,23 @@ function renderCards(items) {
 function applyFilters() {
   const filtered = catalog.filter((item) => {
     const matchesCategory = activeCategory === "all" || item.category === activeCategory;
-    const matchesSearch = `${item.title} ${item.category} ${item.location}`
-      .toLowerCase()
-      .includes(searchTerm.toLowerCase());
+    const searchableText = [
+      item.title,
+      item.category,
+      item.location,
+      item.price,
+      item.description,
+      ...(item.tags || [])
+    ].join(" ");
+    const matchesSearch = normalizeText(searchableText).includes(normalizeText(searchTerm));
 
     return matchesCategory && matchesSearch;
   });
+
+  filtered.sort(
+    (left, right) =>
+      Number(right.featured) - Number(left.featured) || left.title.localeCompare(right.title)
+  );
 
   renderCards(filtered);
 }
@@ -136,16 +156,26 @@ function setupEvents() {
     }
 
     if (action === "highlight") {
-      button.textContent = "Destacado";
-      button.disabled = true;
-      button.style.opacity = "0.7";
+      selectedItem.featured = !selectedItem.featured;
+      applyFilters();
     }
   });
 
   closeModal.addEventListener("click", () => detailModal.close());
+  detailModal.addEventListener("click", (event) => {
+    if (event.target === detailModal) {
+      detailModal.close();
+    }
+  });
 
   navToggle.addEventListener("click", () => {
     mainNav.classList.toggle("open");
+  });
+
+  mainNav.addEventListener("click", (event) => {
+    if (event.target.closest("a")) {
+      mainNav.classList.remove("open");
+    }
   });
 
   contactForm.addEventListener("submit", handleSubmit);
@@ -160,15 +190,16 @@ function syncChips() {
 function openDetails(item) {
   modalContent.innerHTML = `
     <img src="${item.image}" alt="Imagen de ${item.title}">
-    <span class="eyebrow">${capitalize(item.category)} · ${item.location}</span>
+    <span class="eyebrow">${categoryLabels[item.category] || capitalize(item.category)} - ${item.location}</span>
     <h2>${item.title}</h2>
+    <p><strong>Precio:</strong> ${item.price || "Consultar"}</p>
     <p>${item.description}</p>
     <div class="modal__tags">
-      ${item.tags.map((tag) => `<span class="chip">#${tag}</span>`).join("")}
+      ${(item.tags || []).map((tag) => `<span class="chip">#${tag}</span>`).join("")}
     </div>
     <p>
-      Esta ventana modal es una función útil para demostrar manejo del DOM, inserción dinámica de contenido
-      y mejora de experiencia visual.
+      Esta ventana modal demuestra manejo del DOM, insercion dinamica de contenido y una presentacion
+      mas clara para el usuario.
     </p>
   `;
 
@@ -190,6 +221,7 @@ function handleSubmit(event) {
     return;
   }
 
+  formSuccess.textContent = `Solicitud enviada correctamente para ${categoryLabels[payload.interest] || payload.interest}. Te contactaremos pronto.`;
   formSuccess.classList.remove("hidden");
   console.log("Datos simulados del formulario:", payload);
   contactForm.reset();
@@ -198,24 +230,24 @@ function handleSubmit(event) {
 function validateForm(data) {
   const errors = {};
 
-  if (!data.name || data.name.trim().length < 4) {
-    errors.name = "Escribe un nombre válido con al menos 4 caracteres.";
+  if (!data.name || data.name.trim().length < 3) {
+    errors.name = "Escribe tu nombre completo con al menos 3 caracteres.";
   }
 
   if (!/^\S+@\S+\.\S+$/.test(data.email || "")) {
-    errors.email = "Ingresa un correo electrónico válido.";
+    errors.email = "Ingresa un correo electronico valido.";
   }
 
   if (!/^\d{10}$/.test((data.phone || "").trim())) {
-    errors.phone = "El teléfono debe tener exactamente 10 dígitos.";
+    errors.phone = "El telefono debe tener exactamente 10 digitos.";
   }
 
   if (!data.interest) {
-    errors.interest = "Selecciona una categoría de interés.";
+    errors.interest = "Selecciona una opcion para continuar.";
   }
 
-  if (!data.message || data.message.trim().length < 12) {
-    errors.message = "El mensaje debe tener al menos 12 caracteres.";
+  if (!data.message || data.message.trim().length < 20) {
+    errors.message = "Cuentanos un poco mas: el mensaje debe tener al menos 20 caracteres.";
   }
 
   return errors;
@@ -257,6 +289,13 @@ function animateCounters() {
 
 function capitalize(value) {
   return value.charAt(0).toUpperCase() + value.slice(1);
+}
+
+function normalizeText(value) {
+  return String(value || "")
+    .normalize("NFD")
+    .replace(/[\u0300-\u036f]/g, "")
+    .toLowerCase();
 }
 
 init();

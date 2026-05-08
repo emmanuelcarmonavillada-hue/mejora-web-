@@ -1,18 +1,20 @@
 :root {
-  --bg: #08131f;
-  --panel: rgba(13, 28, 44, 0.78);
-  --panel-strong: #10233a;
-  --text: #f4f7fb;
-  --muted: #adc2d6;
-  --primary: #39c58d;
-  --primary-dark: #28a271;
-  --secondary: #ffd166;
-  --danger: #ff7b7b;
-  --border: rgba(255, 255, 255, 0.08);
-  --shadow: 0 20px 60px rgba(0, 0, 0, 0.32);
-  --radius: 24px;
-  --radius-sm: 16px;
-  --max-width: 1200px;
+  --bg: #1a120e;
+  --panel: rgba(53, 35, 25, 0.78);
+  --panel-strong: #2a1b14;
+  --text: #fbf3eb;
+  --muted: #dec7b5;
+  --primary: #c98a55;
+  --primary-dark: #a96d3a;
+  --secondary: #f1d2a8;
+  --danger: #df8c7c;
+  --border: rgba(255, 255, 255, 0.1);
+  --shadow: 0 26px 60px rgba(26, 18, 14, 0.42);
+  --radius: 28px;
+  --radius-sm: 18px;
+  --max-width: 1240px;
+  --font-sans: "Segoe UI", "Helvetica Neue", Arial, sans-serif;
+  --font-display: Georgia, "Times New Roman", serif;
 }
 
 * {
@@ -25,12 +27,12 @@ html {
 
 body {
   margin: 0;
-  font-family: "Inter", system-ui, sans-serif;
+  font-family: var(--font-sans);
   color: var(--text);
   background:
-    radial-gradient(circle at top left, rgba(57, 197, 141, 0.22), transparent 30%),
-    radial-gradient(circle at top right, rgba(255, 209, 102, 0.12), transparent 22%),
-    linear-gradient(180deg, #07111b 0%, #0d1c2c 100%);
+    radial-gradient(circle at top left, rgba(241, 210, 168, 0.18), transparent 28%),
+    radial-gradient(circle at top right, rgba(201, 138, 85, 0.16), transparent 22%),
+    linear-gradient(180deg, #1a120e 0%, #221712 45%, #140e0b 100%);
 }
 
 img {
@@ -62,7 +64,7 @@ textarea {
   padding: 14px 18px;
   border: 1px solid var(--border);
   border-radius: 999px;
-  background: rgba(7, 17, 27, 0.72);
+  background: rgba(46, 30, 22, 0.78);
   backdrop-filter: blur(18px);
   box-shadow: var(--shadow);
 }
@@ -82,8 +84,8 @@ textarea {
   height: 48px;
   border-radius: 16px;
   font-weight: 800;
-  color: #061017;
-  background: linear-gradient(135deg, var(--primary), #8effcf);
+  color: #28160d;
+  background: linear-gradient(135deg, var(--secondary), var(--primary));
 }
 
 .brand small,
@@ -143,11 +145,25 @@ textarea {
 .section h2 {
   margin: 14px 0;
   line-height: 1.05;
+  font-family: var(--font-display);
+  letter-spacing: -0.03em;
 }
 
 .hero h1 {
-  font-size: clamp(2.6rem, 6vw, 4.8rem);
-  max-width: 11ch;
+  font-size: clamp(2.9rem, 6vw, 5.4rem);
+  max-width: 10ch;
+}
+
+.section h2 {
+  font-size: clamp(1.9rem, 3vw, 3rem);
+}
+
+.card__body h3,
+.doc-card h3,
+.timeline h3,
+.contact-layout h2 {
+  font-family: var(--font-display);
+  letter-spacing: -0.02em;
 }
 
 .hero p,
@@ -165,8 +181,8 @@ textarea {
   display: inline-flex;
   padding: 8px 12px;
   border-radius: 999px;
-  border: 1px solid rgba(255, 255, 255, 0.12);
-  background: rgba(255, 255, 255, 0.05);
+  border: 1px solid rgba(255, 255, 255, 0.14);
+  background: rgba(255, 255, 255, 0.06);
   font-size: 0.92rem;
 }
 
@@ -192,7 +208,7 @@ textarea {
   padding: 10px 14px;
   border: 1px solid var(--border);
   border-radius: 999px;
-  background: rgba(255, 255, 255, 0.04);
+  background: rgba(255, 255, 255, 0.05);
 }
 
 .btn {
@@ -213,8 +229,8 @@ textarea {
 }
 
 .btn--primary {
-  color: #061017;
-  background: linear-gradient(135deg, var(--primary), #8effcf);
+  color: #23150d;
+  background: linear-gradient(135deg, var(--secondary), var(--primary));
 }
 
 .btn--ghost {
@@ -261,7 +277,7 @@ textarea {
 .doc-card,
 .contact-form,
 .modal__content {
-  padding: 24px;
+  padding: 26px;
 }
 
 .hero-stats,
@@ -281,25 +297,25 @@ textarea {
 .metric {
   padding: 16px;
   border-radius: 18px;
-  background: rgba(255, 255, 255, 0.04);
+  background: rgba(255, 248, 238, 0.06);
 }
 
 .hero-stats strong,
 .metric strong {
   display: block;
-  font-size: 2rem;
+  font-size: 2.2rem;
   margin-bottom: 6px;
 }
 
 .section {
-  padding: 40px 0;
+  padding: 46px 0;
 }
 
 .section--accent {
-  padding: 50px 28px;
-  margin: 28px 0;
+  padding: 54px 30px;
+  margin: 30px 0;
   border-radius: calc(var(--radius) + 8px);
-  background: linear-gradient(180deg, rgba(14, 35, 57, 0.75), rgba(8, 19, 31, 0.9));
+  background: linear-gradient(180deg, rgba(67, 44, 29, 0.86), rgba(26, 18, 14, 0.94));
   border: 1px solid var(--border);
 }
 
@@ -314,7 +330,7 @@ textarea {
 .eyebrow {
   text-transform: uppercase;
   letter-spacing: 0.15em;
-  font-size: 0.78rem;
+  font-size: 0.76rem;
   font-weight: 700;
 }
 
@@ -333,8 +349,8 @@ textarea {
   width: 100%;
   padding: 14px 16px;
   border-radius: 14px;
-  border: 1px solid rgba(255, 255, 255, 0.1);
-  background: rgba(255, 255, 255, 0.04);
+  border: 1px solid rgba(255, 255, 255, 0.12);
+  background: rgba(255, 255, 255, 0.05);
   color: var(--text);
 }
 
@@ -347,7 +363,7 @@ textarea {
 }
 
 .chip.active {
-  color: #061017;
+  color: #23150d;
   background: var(--secondary);
 }
 
@@ -358,7 +374,7 @@ textarea {
 .card {
   overflow: hidden;
   border: 1px solid var(--border);
-  background: rgba(255, 255, 255, 0.04);
+  background: rgba(255, 248, 238, 0.05);
 }
 
 .card__image {
@@ -382,6 +398,12 @@ textarea {
   margin: 12px 0 8px;
 }
 
+.card__highlight {
+  margin-top: 10px;
+  color: var(--secondary);
+  font-weight: 700;
+}
+
 .card__actions {
   display: flex;
   gap: 12px;
@@ -398,13 +420,13 @@ textarea {
 }
 
 .card__button--primary {
-  color: #061017;
+  color: #23150d;
   background: var(--primary);
 }
 
 .card__button--ghost {
   color: var(--text);
-  background: rgba(255, 255, 255, 0.06);
+  background: rgba(255, 248, 238, 0.08);
 }
 
 .metrics-grid,
@@ -424,7 +446,7 @@ textarea {
   padding: 22px;
   border-radius: var(--radius-sm);
   border: 1px solid var(--border);
-  background: rgba(255, 255, 255, 0.03);
+  background: rgba(255, 248, 238, 0.04);
 }
 
 .timeline__date {
@@ -434,7 +456,7 @@ textarea {
   height: fit-content;
   padding: 12px 14px;
   border-radius: 999px;
-  color: #061017;
+  color: #23150d;
   font-weight: 800;
   background: var(--secondary);
 }
@@ -507,7 +529,7 @@ textarea {
   cursor: pointer;
   font-size: 1.4rem;
   color: var(--text);
-  background: rgba(255, 255, 255, 0.08);
+  background: rgba(255, 248, 238, 0.12);
 }
 
 .modal__content img {
@@ -572,7 +594,7 @@ textarea {
     padding: 18px;
     border: 1px solid var(--border);
     border-radius: 20px;
-    background: rgba(7, 17, 27, 0.96);
+    background: rgba(46, 30, 22, 0.97);
   }
 
   .nav.open {
